@@ -1,0 +1,23 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TSP_APP.Views.ErrorWindow"
+        Title="ERROR" Width="350" Height="115"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="Black">
+    
+    <StackPanel Margin="20" VerticalAlignment="Center" Spacing="15">
+        <TextBlock Name="ErrorText" 
+                   TextWrapping="Wrap" 
+                   TextAlignment="Center" 
+                   Foreground="White"
+                   FontSize="14"
+                   Text="Error message"/>
+        
+        <Button Content="OK" 
+                HorizontalAlignment="Center" 
+                Width="80" 
+                HorizontalContentAlignment="Center"
+                Click="Ok_Click"
+                HotKey="Escape"/> </StackPanel>
+</Window>

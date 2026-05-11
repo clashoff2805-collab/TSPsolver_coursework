@@ -1,0 +1,441 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TSP_APP.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="TSP_APP.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Hamiltonia - Тихий Денис"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False">
+    
+    <Window.Styles>
+        <StyleInclude Source="/MainWindowStyles.axaml"/>
+    </Window.Styles>
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid
+        ColumnDefinitions="*,*"
+        RowDefinitions="*,*,13*,1.33*"
+        ShowGridLines="False">
+        
+        <!-- ================= КОЛОНКА 0 ================= -->
+        
+        <Border 
+            Grid.Column="0" 
+            Grid.Row="0"
+            BorderBrush="Black" 
+            BorderThickness="2" 
+            CornerRadius="0">
+    
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0" Color="BlueViolet" />
+                    <GradientStop Offset="1" Color="Indigo" />
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <StackPanel Orientation="Horizontal">
+                <Button
+                    Content="SAVE TO FILE"
+                    Classes="FileButton"
+                    Width="140"
+                    Margin="5 0 0 0 "
+                    Click="SaveToFileOnClick"/>
+                <Button
+                    Content="IMPORT FROM FILE"
+                    Classes="FileButton"
+                    Width="160"
+                    Margin="5 0 0 0 "
+                    Click="ImportFileOnClick"/>
+                <Button
+                    Content="GENERATE RANDOM"
+                    Classes="FileButton"
+                    Background="#21FF0700"
+                    Width="300"
+                    Margin="230 0 0 0 "
+                    Click="GenerateRandomMatrixOnClick"/>
+            </StackPanel>
+        </Border>
+        
+        <Border 
+            Grid.Column="0" 
+            Grid.Row="1"
+            BorderBrush="Black" 
+            BorderThickness="2 0 2 2" 
+            CornerRadius="0"
+            Background="Indigo">
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock
+                    Text="{Binding #SizeSlider.Value, StringFormat='SIZE: {0}'}"
+                    FontSize="30"
+                    FontWeight="Bold"
+                    VerticalAlignment="Center"
+                    Margin="10 0 0 0"
+                    Background="#46000000"
+                    Width="135"
+                    Padding="10 0 "/>
+                
+                <StackPanel Width="380" Margin="7 0 0 0">
+                    <Slider 
+                        Name="SizeSlider"
+                        Minimum="3"
+                        Maximum="20"
+                        Value="3"
+                        TickFrequency="1"
+                        TickPlacement="BottomRight"
+                        IsSnapToTickEnabled="True"
+                        ValueChanged="SizeSliderOnValueChangedChanged"/>
+
+                    <UniformGrid Columns="18" Margin="0 -5 0 0">
+                        <TextBlock Text="3" FontSize="10" HorizontalAlignment="Center" Foreground="White"/>
+                        <TextBlock Text="" /> <TextBlock Text="5" FontSize="10" HorizontalAlignment="Center" Foreground="White"/>
+                        <TextBlock Text="" /> <TextBlock Text="7" FontSize="10" HorizontalAlignment="Center" Foreground="White"/>
+                        <TextBlock Text="" /> <TextBlock Text="9" FontSize="10" HorizontalAlignment="Center" Foreground="White"/>
+                        <TextBlock Text="" /> <TextBlock Text="11" FontSize="10" HorizontalAlignment="Center" Foreground="White"/>
+                        <TextBlock Text="" /> <TextBlock Text="13" FontSize="10" HorizontalAlignment="Center" Foreground="White"/>
+                        <TextBlock Text="" /> <TextBlock Text="15" FontSize="10" HorizontalAlignment="Center" Foreground="White"/>
+                        <TextBlock Text="" /> <TextBlock Text="17" FontSize="10" HorizontalAlignment="Center" Foreground="White"/>
+                        <TextBlock Text="" /> <TextBlock Text="19" FontSize="10" HorizontalAlignment="Center" Foreground="White"/>
+                        <TextBlock Text="" /> </UniformGrid>
+                </StackPanel>
+                
+                <Line
+                    StartPoint="15,0" 
+                    EndPoint="15,100" 
+                    Stroke="Black" 
+                    StrokeThickness="2"></Line>
+                
+                <TextBlock
+                    Text="START NODE:"
+                    FontSize="26"
+                    FontWeight="Bold"
+                    VerticalAlignment="Center"
+                    Margin="10 0 0 0"
+                    Background="#46000000"
+                    Padding="10 0 "/>
+                
+                <NumericUpDown
+                    Name="StartNodeNumeric"
+                    Classes="compact"
+                    Minimum="1" 
+                    Maximum="{Binding #SizeSlider.Value}"
+                    Value="1"
+                    Increment="1"
+                    Height="35"
+                    Width="80"
+                    Margin="10 0"
+                    FontSize="18"
+                    FormatString="0"/>
+
+            </StackPanel>
+        </Border>
+
+        <Viewbox Grid.Row="2" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+            <UniformGrid 
+                Name="MatrixGrid"
+                Background="#230B3A"
+                Rows="{Binding #SizeSlider.Value}" 
+                Columns="{Binding #SizeSlider.Value}">
+            </UniformGrid>
+        </Viewbox>
+        
+        <Border 
+            Grid.Column="0" 
+            Grid.Row="3"
+            BorderBrush="Black" 
+            BorderThickness="2" 
+            CornerRadius="0">
+    
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Offset="0" Color="Indigo" />
+                    <GradientStop Offset="1" Color="BlueViolet" />
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <StackPanel Orientation="Horizontal">
+                <Button
+                    Content="DRAW"
+                    Classes="FileButton"
+                    Background="#88FFCD42"
+                    Width="150"
+                    FontSize="22"
+                    FontWeight="DemiBold"
+                    Margin="5 0 0 0 "
+                    Click="DrawButtonOnClick"/>
+                <Button
+                    Content="SOLVE"
+                    Classes="FileButton"
+                    Background="#824AFF44"
+                    Width="150"
+                    FontSize="22"
+                    FontWeight="DemiBold"
+                    Margin="5 0 0 0 "
+                    Click="SolveButtonOnClick"/>
+                <Button Width="50" 
+                        Height="50" 
+                        CornerRadius="25" 
+                        Background="#44FFFFFF"
+                        BorderThickness="0"
+                        Cursor="Help"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Left"
+                        Margin="320 0 0 0"
+                        ZIndex="100">
+    
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#66FFFFFF"/>
+                        </Style>
+                    </Button.Styles>
+
+                    <Button.Flyout>
+                        <Flyout Placement="Top">
+                            <Border Padding="10" MaxWidth="300">
+                                <TextBlock Text="- Diagonal is not available for editing. 
+                                - Diagonal element shows number of row and column of data grid. 
+                                        - Weight from Node A to Node B is showed as intersection of row A and column B." 
+                                           TextWrapping="Wrap" 
+                                           FontSize="14"
+                                           FontWeight="Light"
+                                           Foreground="White"/>
+                            </Border>
+                        </Flyout>
+                    </Button.Flyout>
+
+                    <TextBlock Text="?" 
+                               Foreground="White" 
+                               FontSize="32" 
+                               FontWeight="SemiLight"
+                               HorizontalAlignment="Center" 
+                               VerticalAlignment="Center"/>
+                </Button>
+                <Button
+                    Content="CLEAR"
+                    Classes="FileButton"
+                    Background="#77FF0005"
+                    Width="150"
+                    FontSize="22"
+                    FontWeight="DemiBold"
+                    Margin="10 0 0 0 "
+                    Tapped="ClearButtonOnClick"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ================= КОЛОНКА 1 ================= -->
+
+        <Panel
+            Grid.Column="1"
+            Grid.Row="0"
+            Background="Black">
+            
+            <TextBlock
+                Text="WORKSPACE"
+                FontSize="36"
+                Foreground="White"
+                FontWeight="Bold"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"/>
+        </Panel>
+        
+        <Grid
+            Grid.Column="1"
+            Grid.Row="1"
+            ColumnDefinitions="*"
+            RowDefinitions="*,*"
+            ShowGridLines="False"
+            Background="#FCF2FF">
+            
+            <TextBlock
+                Grid.Row="0"
+                Text="|––– SELECT METHOD –––|"
+                FontSize="26"
+                Foreground="Black"
+                FontWeight="Light"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"/>
+            
+            <Border 
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                BorderBrush="Black" 
+                BorderThickness="2 2 2 2" 
+                CornerRadius="0"
+                Background="Transparent"/>
+            
+            <Border 
+                Grid.Row="0"
+                BorderBrush="Black" 
+                BorderThickness="0 0 0 2" 
+                CornerRadius="0"
+                Background="Transparent"/>
+            
+            <StackPanel
+                Grid.Row="1"
+                Orientation="Horizontal"
+                Spacing="135">
+                <StackPanel.Resources>
+                    <SolidColorBrush x:Key="RadioButtonForeground" Color="Black" />
+                    <SolidColorBrush x:Key="RadioButtonForegroundPointerOver" Color="Indigo" />
+                    <SolidColorBrush x:Key="RadioButtonBackgroundPointerOver" Color="#0ABD00FF" />
+                    <SolidColorBrush x:Key="RadioButtonOuterEllipseStroke" Color="Black" />
+                    <SolidColorBrush x:Key="RadioButtonOuterEllipseStrokePointerOver" Color="Indigo" />
+                    <SolidColorBrush x:Key="RadioButtonCheckGlyphFill" Color="#646464" />
+                </StackPanel.Resources>
+                <RadioButton Content="Greedy Method" 
+                             IsChecked="True"
+                             GroupName="Methods"
+                             Foreground="Black"
+                             Margin="15 0 0 0 "
+                             Name="GMethod"/>
+                <RadioButton Content="Nearest Neighbor Method"
+                             GroupName="Methods"
+                             Foreground="Black"
+                             Name="NnaMethod"/>
+                <RadioButton Content="Simulated Annealing Method" 
+                             GroupName="Methods"
+                             Foreground="Black"
+                             Name="SaMethod"/>
+            </StackPanel>
+        </Grid>
+        
+        <Grid
+            Grid.Row="2"
+            Grid.Column="1"
+            ColumnDefinitions="*"
+            RowDefinitions="9*, *"
+            ShowGridLines="False"
+            Background="#FFF8FF">
+            
+            <Canvas
+                Grid.Row="0"
+                Name="Canva">
+                
+            </Canvas>
+            
+            <StackPanel
+                Grid.Row="1"
+                Orientation="Horizontal"
+                Background="#119600FF">
+                
+                <TextBlock
+                    Name="RouteTextBlock"
+                    Width="730"
+                    LineHeight="80"
+                    Text="ROUTE:"
+                    Foreground="Black"
+                    FontSize="22"
+                    FontWeight="Medium"
+                    VerticalAlignment="Center"
+                    Padding="10 0 0 0">
+                </TextBlock>
+                
+                <Button
+                    Classes="FileButton"
+                    Background="Indigo"
+                    Width="130"
+                    Height="80"
+                    BorderBrush="Black"
+                    BorderThickness="1.33"
+                    Padding="0"
+                    Click="SaveSolutionButtonOnClick">
+    
+                    <Button.Styles>
+                        <Style Selector="Button StackPanel TextBlock">
+                            <Setter Property="Foreground" Value="White"/>
+                        </Style>
+                        <Style Selector="Button StackPanel Path">
+                            <Setter Property="Fill" Value="White"/>
+                        </Style>
+
+                        <Style Selector="Button:pointerover StackPanel TextBlock">
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Style>
+                        <Style Selector="Button:pointerover StackPanel Path">
+                            <Setter Property="Fill" Value="Black"/>
+                        </Style>
+                    </Button.Styles>
+    
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="5">
+                        <Path Data="M17,3H5C3.89,3 3,3.9 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V7L17,3M12,19A3,3 0 0,1 9,16A3,3 0 0,1 12,13A3,3 0 0,1 15,16A3,3 0 0,1 12,19M15,9H5V5H15V9Z"
+                              Width="24"
+                              Height="24"
+                              Stretch="Uniform"
+                              HorizontalAlignment="Center"/>
+        
+                        <TextBlock 
+                            Text="SAVE SOLUTION" 
+                            FontSize="12" 
+                            FontWeight="SemiBold"
+                            HorizontalAlignment="Center"
+                            TextAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            
+        </Grid>
+        
+        <StackPanel
+            Grid.Row="3"
+            Grid.Column="1"
+            Orientation="Horizontal"
+            Background="Black">
+            <TextBlock
+                Text="COST:"
+                FontSize="36"
+                Foreground="White"
+                FontWeight="Bold"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Margin="10 0 10 0"/>
+            <Panel
+                Height="45"
+                Width="210"
+                Background="#232323"
+                Margin="0 0 10 0">
+                <TextBlock
+                    Name="CostBlock"
+                    Text="0"
+                    FontSize="30"
+                    Foreground="White"
+                    Background="#262626"
+                    FontWeight="Bold"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="10 0 10 0"/>
+            </Panel>
+            <TextBlock
+                Text="COMPLEXITY:"
+                FontSize="36"
+                Foreground="White"
+                FontWeight="Bold"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Margin="25 0 10 0"/>
+            <Panel
+                Height="45"
+                Width="210"
+                Background="#232323"
+                Margin="0 0 10 0">
+                <TextBlock
+                    Name="CompBlock"
+                    Text="NONE"
+                    FontSize="30"
+                    Foreground="White"
+                    Background="#262626"
+                    FontWeight="Bold"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="10 0 10 0"/>
+            </Panel>
+        </StackPanel>
+    </Grid>
+</Window>
